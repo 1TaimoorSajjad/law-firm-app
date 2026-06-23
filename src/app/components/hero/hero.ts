@@ -79,9 +79,9 @@ import { FIRM, STATS } from '../../data/firm';
               <img
                 src="bukhari-portfolio.jpeg"
                 [alt]="'Portrait of ' + firm.principal"
-                class="animate-float relative h-64 w-64 rounded-full border-2 border-gold-400/50 object-cover shadow-2xl sm:h-80 sm:w-80"
-                width="320"
-                height="320"
+                class="animate-float relative h-80 w-80 rounded-full border-2 border-gold-400/50 object-cover object-top shadow-2xl sm:h-96 sm:w-96 lg:h-[28rem] lg:w-[28rem]"
+                width="448"
+                height="448"
               />
             </div>
           </div>
