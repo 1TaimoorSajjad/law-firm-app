@@ -1,9 +1,8 @@
 /**
  * Central content + type definitions for the firm site.
  *
- * Everything the marketing pages render lives here so non-developers can swap
- * in real copy without touching component logic. Icons are inline SVG path
- * data (24x24, currentColor) so they inherit text color and need no assets.
+ * All marketing copy lives here so it can be updated without touching component
+ * logic. Icons are Font Awesome class names (loaded via CDN in index.html).
  */
 
 export interface FirmInfo {
@@ -11,16 +10,13 @@ export interface FirmInfo {
   shortName: string;
   tagline: string;
   jurisdiction: string;
+  principal: string;
+  principalTitle: string;
   phone: string;
+  phoneHref: string;
   email: string;
-  address: {
-    line1: string;
-    line2: string;
-    city: string;
-    state: string;
-    zip: string;
-  };
-  hours: string;
+  location: string;
+  linkedin: string;
 }
 
 export interface NavLink {
@@ -29,225 +25,342 @@ export interface NavLink {
   path: string;
 }
 
-export interface PracticeArea {
-  id: string;
-  title: string;
-  description: string;
-  /** SVG path(s) for a 24x24 `viewBox="0 0 24 24"` stroke icon. */
+export interface Stat {
+  value: string;
+  label: string;
   icon: string;
 }
 
-export interface Attorney {
+export interface PracticeArea {
   id: string;
-  name: string;
+  icon: string;
   title: string;
-  barAdmission: string;
-  /** Practice-area ids this attorney concentrates in (used for filtering). */
-  practiceAreas: string[];
-  bio: string;
-  image: string;
+  subtitle: string;
+  description: string;
+  services: string[];
+  featured: boolean;
 }
 
 export interface Differentiator {
+  icon: string;
   title: string;
   description: string;
-  icon: string;
 }
 
-export interface Testimonial {
-  id: string;
-  quote: string;
-  /** Attribution kept anonymized where client confidentiality applies. */
-  attribution: string;
-  matter: string;
-  /** Optional headline outcome, e.g. "$4.2M recovered". */
-  result?: string;
+export interface Job {
+  title: string;
+  firm: string;
+  period: string;
+  location: string;
+  current: boolean;
+  icon: string;
+  description: string;
+  achievements: string[];
+}
+
+export interface Degree {
+  degree: string;
+  field: string;
+  institution: string;
+  location: string;
+  period: string;
+  level: string;
+  icon: string;
+  highlight: boolean;
+  details: string;
+}
+
+export interface Skill {
+  name: string;
+  percentage: number;
+  icon: string;
+  category: string;
+}
+
+export interface ContactChannel {
+  icon: string;
+  label: string;
+  value: string;
+  link: string;
+  description: string;
 }
 
 export const FIRM: FirmInfo = {
-  name: 'Calloway & Hart LLP',
-  shortName: 'Calloway & Hart',
-  tagline: 'Experienced Legal Representation',
-  jurisdiction: 'New York',
-  phone: '(212) 555-0148',
-  email: 'inquiries@callowayhart.com',
-  address: {
-    line1: 'One Liberty Plaza',
-    line2: '42nd Floor',
-    city: 'New York',
-    state: 'NY',
-    zip: '10006',
-  },
-  hours: 'Mon–Fri, 8:30 AM – 6:00 PM',
+  name: 'Bukhari Law Associates',
+  shortName: 'Bukhari Law',
+  tagline: 'Expert Legal Counsel',
+  jurisdiction: 'Islamabad',
+  principal: 'Arslan Bukhari',
+  principalTitle: 'Founding Partner · Advocate High Court',
+  phone: '+92 335 480 3060',
+  phoneHref: 'tel:+923354803060',
+  email: 'arslanbukhari.as@gmail.com',
+  location: 'Islamabad, Pakistan',
+  linkedin: 'https://linkedin.com/in/syed-arslan-sabir-bukhari-a660642a0/',
 };
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', path: '' },
   { label: 'Practice Areas', path: 'practice-areas' },
   { label: 'About', path: 'about' },
-  { label: 'Team', path: 'team' },
   { label: 'Contact', path: 'contact' },
+];
+
+export const STATS: Stat[] = [
+  { value: '9+', label: 'Years Experience', icon: 'fas fa-briefcase' },
+  { value: '40+', label: 'Cases Managed', icon: 'fas fa-gavel' },
+  { value: '5+', label: 'Years Active Practice', icon: 'fas fa-balance-scale' },
+  { value: 'High Court', label: 'Appearances', icon: 'fas fa-landmark' },
 ];
 
 export const PRACTICE_AREAS: PracticeArea[] = [
   {
+    id: 'civil',
+    icon: 'fas fa-gavel',
+    title: 'Civil Law',
+    subtitle: 'Primary Specialization',
+    description:
+      'Expert representation in civil disputes, property matters, contractual conflicts, and civil litigation before District Courts, Civil Courts, and High Courts across Pakistan.',
+    services: [
+      'Property Disputes',
+      'Contract Breach Claims',
+      'Civil Litigation',
+      'Injunction Applications',
+      'Recovery Suits',
+      'Declaratory Suits',
+    ],
+    featured: true,
+  },
+  {
     id: 'corporate',
-    title: 'Corporate & Business Law',
+    icon: 'fas fa-building',
+    title: 'Corporate & Commercial Law',
+    subtitle: 'Corporate Specialization',
     description:
-      'Formation, governance, financing, and mergers & acquisitions guidance for companies at every stage of growth.',
-    icon: 'M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h.01M9 12h.01M9 15h.01M9 18h.01',
+      'Comprehensive legal services for businesses including corporate structuring, mergers & acquisitions, contract negotiation, joint ventures, and regulatory compliance for companies operating in Pakistan.',
+    services: [
+      'Contract Drafting & Review',
+      'Corporate Governance',
+      'Mergers & Acquisitions',
+      'Regulatory Compliance',
+      'Joint Ventures & Partnerships',
+      'Commercial Dispute Resolution',
+    ],
+    featured: false,
   },
   {
-    id: 'litigation',
-    title: 'Civil Litigation',
+    id: 'criminal',
+    icon: 'fas fa-shield-alt',
+    title: 'Criminal Law',
+    subtitle: 'Defense & Prosecution',
     description:
-      'Strategic, trial-ready advocacy in commercial disputes, contract claims, and complex multi-party litigation.',
-    icon: 'M3 6l9-3 9 3M5 10v8m14-8v8M3 18h18M12 7v11M9 10l3-1 3 1',
-  },
-  {
-    id: 'real-estate',
-    title: 'Real Estate',
-    description:
-      'Acquisitions, leasing, development, and financing for commercial and residential property transactions.',
-    icon: 'M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9z M9 21v-6h6v6',
+      'Dedicated criminal defense and prosecution support with thorough case preparation, bail applications, and skilled courtroom advocacy to protect your rights and interests.',
+    services: [
+      'Criminal Defense',
+      'Bail Applications',
+      'FIR Registration Assistance',
+      'Appeal Representation',
+      'Anticipatory Bail',
+      'Trial Representation',
+    ],
+    featured: false,
   },
   {
     id: 'family',
+    icon: 'fas fa-users',
     title: 'Family Law',
+    subtitle: 'Personal & Domestic',
     description:
-      'Compassionate counsel in divorce, custody, support, and prenuptial agreements with discretion and care.',
-    icon: 'M12 21s-6.5-4.35-9-8.5A5 5 0 0 1 12 6a5 5 0 0 1 9 6.5C18.5 16.65 12 21 12 21z',
-  },
-  {
-    id: 'employment',
-    title: 'Employment Law',
-    description:
-      'Representation for employers and executives in contracts, compliance, discrimination, and wrongful termination.',
-    icon: 'M20 7H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2',
-  },
-  {
-    id: 'estate',
-    title: 'Estate Planning',
-    description:
-      'Wills, trusts, probate, and wealth-transfer strategies that protect your legacy and your family.',
-    icon: 'M12 3l8 4v5c0 4.4-3.4 8.3-8 9-4.6-.7-8-4.6-8-9V7l8-4z M9 12l2 2 4-4',
+      'Sensitive and professional handling of family legal matters including divorce, child custody, guardianship, inheritance disputes, and matrimonial property issues with compassion and confidentiality.',
+    services: [
+      'Divorce Proceedings',
+      'Child Custody',
+      'Guardianship',
+      'Inheritance & Succession',
+      'Maintenance Claims',
+      'Khula Petitions',
+    ],
+    featured: false,
   },
 ];
 
 export const DIFFERENTIATORS: Differentiator[] = [
   {
-    title: 'Four Decades of Experience',
+    icon: 'fas fa-shield-alt',
+    title: 'Integrity',
     description:
-      'Our partners bring 40+ combined years before state and federal courts, with a track record built case by case.',
-    icon: 'M12 8v4l3 3M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z',
+      'Honest, transparent counsel you can trust. Every matter is handled with candor and an unwavering commitment to your best interests.',
   },
   {
-    title: 'Proven Results',
+    icon: 'fas fa-handshake',
+    title: 'Client-First',
     description:
-      'Hundreds of matters resolved through favorable settlements and verdicts that protect what matters most to clients.',
-    icon: 'M5 21V8m7 13V3m7 18v-9',
+      'Direct access to your advocate and clear communication at every stage. You are never just a case number.',
   },
   {
-    title: 'Client-First Service',
+    icon: 'fas fa-bullseye',
+    title: 'Precision',
     description:
-      'Direct partner access, transparent communication, and clear strategy — you are never just a case number.',
-    icon: 'M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H4v-2a4 4 0 0 1 3-3.87m5-1.13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      'Meticulous legal documentation and research — a perfect record of zero missed deadlines across every submission.',
   },
   {
-    title: 'Tailored Strategy',
+    icon: 'fas fa-lightbulb',
+    title: 'Strategy',
     description:
-      'Every engagement starts by understanding your goals, then building a plan calibrated to your risk and budget.',
-    icon: 'M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6L12 2z',
+      'Outcomes-driven legal strategy tailored to your goals, your risk, and the realities of the courtroom.',
   },
 ];
 
-export const ATTORNEYS: Attorney[] = [
+export const EXPERIENCE: Job[] = [
   {
-    id: 'm-calloway',
-    name: 'Margaret Calloway',
     title: 'Founding Partner',
-    barAdmission: 'Admitted: New York (1998), U.S. District Court S.D.N.Y.',
-    practiceAreas: ['corporate', 'litigation'],
-    bio: 'Margaret leads the firm’s corporate and commercial litigation practice, advising founders and boards through high-stakes transactions and disputes.',
-    image: 'https://i.pravatar.cc/480?img=47',
+    firm: 'Bukhari Law Associates',
+    period: 'Jan 2022 — Present',
+    location: 'Islamabad, Pakistan',
+    current: true,
+    icon: 'fas fa-star',
+    description:
+      'Established and lead a full-service law firm in Islamabad, providing expert legal counsel across corporate, civil, criminal, and family law matters.',
+    achievements: [
+      'Handled 40+ cases before Civil Courts, Family Courts, District Courts, and High Courts',
+      'Providing comprehensive Legal Advisory and Strategic Consultation to corporate and individual clients',
+      'Contract Management — drafting, reviewing, and negotiating high-value commercial agreements',
+      'Conducting thorough Risk Assessment and implementing proactive legal risk mitigation strategies',
+      'Leading Client Consultation sessions with a focus on outcomes-driven legal strategy',
+      'Managing complete Legal Documentation including pleadings, petitions, and affidavits',
+    ],
   },
   {
-    id: 'd-hart',
-    name: 'Daniel Hart',
-    title: 'Founding Partner',
-    barAdmission: 'Admitted: New York (2001), U.S. Court of Appeals 2nd Cir.',
-    practiceAreas: ['litigation', 'employment'],
-    bio: 'A seasoned trial lawyer, Daniel has tried more than 60 cases to verdict and chairs the firm’s employment and civil litigation groups.',
-    image: 'https://i.pravatar.cc/480?img=12',
+    title: 'Associate Lawyer & Legal Consultant',
+    firm: 'Bukhari And Dabb Law Associates',
+    period: 'Aug 2020 — Jan 2022',
+    location: 'Islamabad, Pakistan',
+    current: false,
+    icon: 'fas fa-briefcase',
+    description:
+      'Served as an Associate Lawyer handling diverse legal matters with a focus on corporate and commercial law, achieving favorable client outcomes consistently.',
+    achievements: [
+      'Drafted and filed pleadings that secured favorable verdicts for clients across multiple case types',
+      'Maintained zero missed deadlines throughout entire tenure — perfect record on all submissions',
+      'Drafted high-quality commercial contracts and legal instruments for corporate clients',
+      'Built and maintained strong long-term client relationships resulting in repeat business and referrals',
+      'Conducted in-depth legal research supporting complex litigation and advisory work',
+    ],
   },
   {
-    id: 'p-nguyen',
-    name: 'Priya Nguyen',
-    title: 'Partner',
-    barAdmission: 'Admitted: New York (2006), New Jersey (2007)',
-    practiceAreas: ['real-estate', 'corporate'],
-    bio: 'Priya guides developers and investors through complex acquisitions, leasing, and financing across the tri-state market.',
-    image: 'https://i.pravatar.cc/480?img=45',
-  },
-  {
-    id: 'j-okafor',
-    name: 'James Okafor',
-    title: 'Partner',
-    barAdmission: 'Admitted: New York (2009)',
-    practiceAreas: ['family', 'estate'],
-    bio: 'James helps families navigate divorce, custody, and estate matters with a measured, discreet, and solution-focused approach.',
-    image: 'https://i.pravatar.cc/480?img=33',
-  },
-  {
-    id: 'r-bennett',
-    name: 'Rachel Bennett',
-    title: 'Senior Associate',
-    barAdmission: 'Admitted: New York (2014)',
-    practiceAreas: ['estate', 'corporate'],
-    bio: 'Rachel designs estate and wealth-transfer plans for high-net-worth individuals, closely held businesses, and their families.',
-    image: 'https://i.pravatar.cc/480?img=26',
-  },
-  {
-    id: 's-alvarez',
-    name: 'Sofia Alvarez',
-    title: 'Associate',
-    barAdmission: 'Admitted: New York (2018)',
-    practiceAreas: ['employment', 'litigation'],
-    bio: 'Sofia represents employers and executives in workplace disputes, compliance reviews, and severance negotiations.',
-    image: 'https://i.pravatar.cc/480?img=20',
+    title: 'Law Intern & Associate',
+    firm: 'Syed Law Associates',
+    period: 'Apr 2015 — Aug 2020',
+    location: 'Chiniot, Pakistan',
+    current: false,
+    icon: 'fas fa-graduation-cap',
+    description:
+      'Started my legal career with 5 years of foundational experience, developing core skills in legal research, court procedures, and document preparation.',
+    achievements: [
+      'Conducted comprehensive legal research and prepared detailed case summaries for senior advocates',
+      'Drafted legal notices, affidavits, and commercial contracts under senior supervision',
+      'Attended court hearings across various civil and criminal matters, gaining courtroom experience',
+      'Maintained organized legal records and managed case files with strict confidentiality',
+      'Assisted in client consultations and initial case assessments',
+    ],
   },
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
+export const EDUCATION: Degree[] = [
   {
-    id: 't1',
-    quote:
-      'Calloway & Hart guided our company through a contentious acquisition with steady hands and sharp strategy. They protected our interests at every turn.',
-    attribution: 'Chief Executive, Technology Company',
-    matter: 'Corporate M&A',
-    result: 'Transaction closed on favorable terms',
+    degree: 'LLM',
+    field: 'International & Maritime Law',
+    institution: 'Bahria University',
+    location: 'Islamabad, Pakistan',
+    period: '2023 — 2025',
+    level: 'Postgraduate',
+    icon: 'fas fa-graduation-cap',
+    highlight: true,
+    details:
+      'Advanced specialization in International & Maritime Law, covering cross-border legal frameworks, international trade, and maritime regulations.',
   },
   {
-    id: 't2',
-    quote:
-      'After a year of stalled negotiations, their litigation team resolved our commercial dispute in a single mediation. The result exceeded what we thought possible.',
-    attribution: 'Confidential Client',
-    matter: 'Commercial Litigation',
-    result: '$4.2M recovered',
+    degree: 'LLB',
+    field: "Honor's Degree",
+    institution: 'G.C.U.F University',
+    location: 'Faisalabad, Pakistan',
+    period: '2015 — 2020',
+    level: 'Undergraduate',
+    icon: 'fas fa-university',
+    highlight: false,
+    details:
+      'Comprehensive law degree covering constitutional, civil, criminal, corporate, and administrative law with honors distinction.',
   },
   {
-    id: 't3',
-    quote:
-      'They handled my divorce with professionalism and genuine compassion. I always understood my options and never felt rushed into a decision.',
-    attribution: 'Family Law Client',
-    matter: 'Divorce & Custody',
+    degree: 'Intermediate',
+    field: 'Arts',
+    institution: 'Punjab College',
+    location: 'Lahore, Pakistan',
+    period: '2013 — 2015',
+    level: 'Intermediate',
+    icon: 'fas fa-school',
+    highlight: false,
+    details:
+      'Higher secondary education in Arts stream, building foundational knowledge in humanities and social sciences.',
   },
   {
-    id: 't4',
-    quote:
-      'Priya’s command of the deal was remarkable. Our multi-property closing went off without a single surprise — exactly what you want in real estate counsel.',
-    attribution: 'Managing Partner, Real Estate Fund',
-    matter: 'Commercial Real Estate',
-    result: '12-property portfolio acquired',
+    degree: 'Matriculation',
+    field: 'Arts',
+    institution: 'Misali Public School',
+    location: 'Lahore, Pakistan',
+    period: '2011 — 2013',
+    level: 'Secondary',
+    icon: 'fas fa-book',
+    highlight: false,
+    details:
+      'Secondary school education providing a strong academic foundation for further studies in law and humanities.',
   },
+];
+
+export const SKILLS: Skill[] = [
+  { name: 'Legal Advisory & Consultation', percentage: 97, icon: 'fas fa-comments', category: 'Core' },
+  { name: 'Litigation & Court Representation', percentage: 92, icon: 'fas fa-gavel', category: 'Core' },
+  { name: 'Contract Drafting & Negotiation', percentage: 95, icon: 'fas fa-file-contract', category: 'Core' },
+  { name: 'Legal Research & Analysis', percentage: 94, icon: 'fas fa-search', category: 'Research' },
+  { name: 'Corporate & Commercial Law', percentage: 96, icon: 'fas fa-building', category: 'Specialty' },
+  { name: 'Risk Assessment & Compliance', percentage: 90, icon: 'fas fa-shield-alt', category: 'Specialty' },
+  { name: 'Legal Documentation', percentage: 93, icon: 'fas fa-file-alt', category: 'Core' },
+  { name: 'Client Relationship Management', percentage: 98, icon: 'fas fa-handshake', category: 'Soft Skills' },
+];
+
+export const CONTACT_CHANNELS: ContactChannel[] = [
+  {
+    icon: 'fas fa-phone-alt',
+    label: 'Phone',
+    value: '+92 335 480 3060',
+    link: 'tel:+923354803060',
+    description: 'Available Mon–Sat, 9am–6pm',
+  },
+  {
+    icon: 'fas fa-envelope',
+    label: 'Email',
+    value: 'arslanbukhari.as@gmail.com',
+    link: 'mailto:arslanbukhari.as@gmail.com',
+    description: 'Response within 24 hours',
+  },
+  {
+    icon: 'fas fa-map-marker-alt',
+    label: 'Location',
+    value: 'Islamabad, Pakistan',
+    link: 'https://maps.google.com/?q=Islamabad,Pakistan',
+    description: 'Federal Capital Territory',
+  },
+  {
+    icon: 'fab fa-linkedin',
+    label: 'LinkedIn',
+    value: 'syed-arslan-sabir-bukhari',
+    link: 'https://linkedin.com/in/syed-arslan-sabir-bukhari-a660642a0/',
+    description: 'Connect professionally',
+  },
+];
+
+export const OFFICE_HOURS = [
+  { day: 'Monday — Friday', time: '9:00 AM – 6:00 PM', closed: false },
+  { day: 'Saturday', time: '10:00 AM – 2:00 PM', closed: false },
+  { day: 'Sunday', time: 'By Appointment', closed: true },
 ];

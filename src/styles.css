@@ -1,31 +1,31 @@
-/* Global styles for the law firm site. */
+/* Global styles for Bukhari Law Associates. */
 
 @import 'tailwindcss';
 
 /* ----------------------------------------------------------------------------
-   Design tokens — exposed as Tailwind utilities (bg-brand-900, text-gold-400…)
-   Professional palette: deep navy (trust/authority) + muted gold accent.
+   Design tokens — dark navy + gold palette, exposed as Tailwind utilities
+   (bg-navy-900, text-gold-400, text-cream …). Sourced from the firm's brand.
 ---------------------------------------------------------------------------- */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-  --color-brand-50: #f0f4f8;
-  --color-brand-100: #d9e2ec;
-  --color-brand-200: #bcccdc;
-  --color-brand-300: #9fb3c8;
-  --color-brand-400: #829ab1;
-  --color-brand-500: #627d98;
-  --color-brand-600: #486581;
-  --color-brand-700: #334e68;
-  --color-brand-800: #243b53;
-  --color-brand-900: #102a43;
-  --color-brand-950: #0a1c30;
+  /* Navy — dark backgrounds */
+  --color-navy-950: #050d1a;
+  --color-navy-900: #0a1628;
+  --color-navy-800: #0f1f3d;
+  --color-navy-700: #152642;
+  --color-navy-600: #1c3052;
 
-  --color-gold-300: #e6cd86;
-  --color-gold-400: #d4af37;
-  --color-gold-500: #bb9523;
-  --color-gold-600: #9c7b1c;
+  /* Gold accent */
+  --color-gold-300: #e0c070;
+  --color-gold-400: #c9a84c;
+  --color-gold-500: #a07830;
+
+  /* Text on dark */
+  --color-cream: #e8e0d0;
+  --color-sand: #a89878;
+  --color-stone: #6b5f4a;
 }
 
 /* ----------------------------------------------------------------------------
@@ -33,15 +33,35 @@
 ---------------------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
-  /* Offset anchored sections so the fixed header doesn't overlap headings. */
   scroll-padding-top: 5rem;
 }
 
 body {
   font-family: var(--font-sans);
-  color: var(--color-brand-900);
+  background-color: var(--color-navy-950);
+  color: var(--color-cream);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Custom scrollbar to match the brand. */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-500);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-400);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,11 +76,19 @@ body {
   }
 }
 
-/* Subtle, reusable entrance animation for sections. */
+/* Reusable gradient text for headings. */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-gold-300) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle entrance animation for sections. */
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(1.25rem);
+    transform: translateY(1.5rem);
   }
   to {
     opacity: 1;
@@ -70,4 +98,13 @@ body {
 
 .animate-fade-in-up {
   animation: fade-in-up 0.7s ease-out both;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }

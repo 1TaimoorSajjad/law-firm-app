@@ -8,44 +8,60 @@ import { PRACTICE_AREAS } from '../../data/firm';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
-    <section id="practice-areas" class="bg-white py-24 sm:py-28">
+    <section id="practice-areas" class="bg-navy-900 py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if (showHeading()) {
           <div class="mx-auto max-w-2xl text-center">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-500">What We Do</p>
-            <h2 class="mt-3 font-serif text-3xl font-semibold text-brand-900 sm:text-4xl">
-              Practice Areas
+            <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">
+              <i class="fas fa-scale-balanced"></i> Practice Areas
+            </span>
+            <h2 class="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
+              <span class="text-gradient-gold">Comprehensive Legal Services</span>
             </h2>
-            <p class="mt-4 text-lg text-brand-600">
-              Focused expertise across the disciplines that matter most to businesses and families.
+            <p class="mt-4 text-lg text-sand">
+              Expert representation across the disciplines that matter most to businesses and families.
             </p>
           </div>
         }
 
-        <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" [class.mt-16]="showHeading()">
+        <ul class="grid gap-8 lg:grid-cols-2" [class.mt-16]="showHeading()">
           @for (area of practiceAreas; track area.id) {
             <li
-              class="group relative flex flex-col rounded-lg border border-brand-100 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl"
+              class="group relative flex flex-col rounded-2xl border bg-navy-800/60 p-8 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/40"
+              [class]="area.featured ? 'border-gold-400/40' : 'border-gold-400/15 hover:border-gold-400/40'"
             >
+              @if (area.featured) {
+                <span class="absolute right-6 top-6 rounded-full bg-gold-400/15 px-3 py-1 text-xs font-semibold text-gold-400">
+                  Featured
+                </span>
+              }
               <span
-                class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-md bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-900 group-hover:text-gold-400"
+                class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400/20 to-gold-500/10 text-gold-400 transition-colors group-hover:from-gold-400 group-hover:to-gold-500 group-hover:text-navy-950"
                 aria-hidden="true"
               >
-                <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                  <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="area.icon" />
-                </svg>
+                <i [class]="area.icon" class="text-2xl"></i>
               </span>
-              <h3 class="font-serif text-xl font-semibold text-brand-900">{{ area.title }}</h3>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-brand-600">{{ area.description }}</p>
+
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-500">{{ area.subtitle }}</p>
+              <h3 class="mt-1 font-serif text-2xl font-semibold text-white">{{ area.title }}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-sand">{{ area.description }}</p>
+
+              <ul class="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                @for (service of area.services; track service) {
+                  <li class="flex items-center gap-2 text-sm text-cream">
+                    <i class="fas fa-check text-xs text-gold-400" aria-hidden="true"></i>
+                    {{ service }}
+                  </li>
+                }
+              </ul>
+
               <a
                 routerLink="/contact"
-                class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors hover:text-gold-500"
+                class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition-colors hover:text-gold-300"
               >
-                Learn More
-                <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-                <span class="sr-only">about {{ area.title }}</span>
+                Discuss your matter
+                <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                <span class="sr-only">regarding {{ area.title }}</span>
               </a>
             </li>
           }
@@ -55,7 +71,7 @@ import { PRACTICE_AREAS } from '../../data/firm';
   `,
 })
 export class PracticeAreas {
-  /** Show the centered section heading (suppressed when a page banner already titles the page). */
+  /** Show the centered section heading (suppressed when a page banner titles the page). */
   readonly showHeading = input(true);
   protected readonly practiceAreas = PRACTICE_AREAS;
 }

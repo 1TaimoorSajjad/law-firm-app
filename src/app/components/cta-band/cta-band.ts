@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FIRM } from '../../data/firm';
 
 /** Reusable closing call-to-action band linking to the contact page. */
 @Component({
@@ -7,23 +8,38 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
-    <section class="bg-brand-950 py-16 sm:py-20">
-      <div class="mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
-        <h2 class="font-serif text-3xl font-semibold text-white sm:text-4xl">
-          Ready to discuss your matter?
+    <section class="relative overflow-hidden bg-navy-900 py-16 sm:py-20">
+      <div
+        class="absolute inset-0 opacity-30"
+        style="background-image: radial-gradient(circle at 50% 0%, rgba(201,168,76,0.2), transparent 55%);"
+        aria-hidden="true"
+      ></div>
+      <div class="relative mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl font-semibold sm:text-4xl">
+          <span class="text-gradient-gold">Ready to discuss your matter?</span>
         </h2>
-        <p class="max-w-2xl text-lg text-brand-200">
-          Schedule a confidential consultation with our team. We’ll listen, assess your options, and
-          outline a clear path forward.
+        <p class="max-w-2xl text-lg text-sand">
+          Schedule a confidential consultation with {{ firm.principal }}. We’ll listen, assess your
+          options, and outline a clear path forward.
         </p>
-        <a
-          routerLink="/contact"
-          class="inline-flex items-center justify-center rounded-sm bg-gold-400 px-8 py-4 text-base font-semibold text-brand-950 shadow-lg transition-colors hover:bg-gold-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-950"
-        >
-          Schedule a Consultation
-        </a>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a
+            routerLink="/contact"
+            class="inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-8 py-4 text-base font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900"
+          >
+            <i class="fas fa-calendar-check"></i> Schedule a Consultation
+          </a>
+          <a
+            [href]="firm.phoneHref"
+            class="inline-flex items-center justify-center gap-2 rounded-md border border-gold-400/40 px-8 py-4 text-base font-semibold text-gold-400 transition-colors hover:border-gold-400 hover:text-gold-300"
+          >
+            <i class="fas fa-phone-alt"></i> {{ firm.phone }}
+          </a>
+        </div>
       </div>
     </section>
   `,
 })
-export class CtaBand {}
+export class CtaBand {
+  protected readonly firm = FIRM;
+}

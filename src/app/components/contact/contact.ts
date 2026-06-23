@@ -5,228 +5,168 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  FormBuilder,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { FIRM, PRACTICE_AREAS } from '../../data/firm';
+  CONTACT_CHANNELS,
+  FIRM,
+  OFFICE_HOURS,
+  PRACTICE_AREAS,
+} from '../../data/firm';
 
 /**
- * Contact section: a validated reactive form plus office details. No backend —
- * a valid submit simply surfaces a confirmation and resets the form. Swap the
- * `submit()` body for a real HTTP call when wiring up a server.
+ * Contact section: a validated reactive form plus contact channels and office
+ * hours. No backend — a valid submit surfaces a confirmation and resets.
  */
 @Component({
   selector: 'app-contact',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule],
   template: `
-    <section id="contact" class="bg-brand-50 py-24 sm:py-28">
+    <section id="contact" class="bg-navy-950 py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if (showHeading()) {
           <div class="mx-auto max-w-2xl text-center">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-500">Get in Touch</p>
-            <h2 class="mt-3 font-serif text-3xl font-semibold text-brand-900 sm:text-4xl">
-              Schedule a Consultation
+            <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">
+              <i class="fas fa-envelope"></i> Contact
+            </span>
+            <h2 class="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
+              <span class="text-gradient-gold">Get In Touch</span>
             </h2>
-            <p class="mt-4 text-lg text-brand-600">
-              Tell us about your matter and we’ll respond within one business day.
+            <p class="mt-4 text-lg text-sand">
+              Ready to discuss your legal matter? Schedule a consultation for advice tailored to your situation.
             </p>
           </div>
         }
 
         <div class="grid gap-10 lg:grid-cols-5" [class.mt-16]="showHeading()">
+          <!-- Contact channels + hours -->
+          <div class="space-y-4 lg:col-span-2">
+            @for (channel of channels; track channel.label) {
+              <a
+                [href]="channel.link"
+                [target]="channel.link.startsWith('http') ? '_blank' : '_self'"
+                rel="noopener"
+                class="group flex items-center gap-4 rounded-xl border border-gold-400/15 bg-navy-800/50 p-4 backdrop-blur transition-colors hover:border-gold-400/40"
+              >
+                <span class="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gradient-to-br from-gold-400/20 to-gold-500/10 text-gold-400" aria-hidden="true">
+                  <i [class]="channel.icon"></i>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-xs uppercase tracking-wide text-sand">{{ channel.label }}</span>
+                  <span class="block truncate font-medium text-cream">{{ channel.value }}</span>
+                  <span class="block text-xs text-stone">{{ channel.description }}</span>
+                </span>
+                <i class="fas fa-arrow-right text-gold-500 transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+              </a>
+            }
+
+            <div class="rounded-xl border border-gold-400/15 bg-navy-800/50 p-5 backdrop-blur">
+              <h3 class="flex items-center gap-2 font-serif text-lg font-semibold text-white">
+                <i class="fas fa-clock text-gold-400"></i> Office Hours
+              </h3>
+              <dl class="mt-4 space-y-2 text-sm">
+                @for (slot of hours; track slot.day) {
+                  <div class="flex justify-between">
+                    <dt class="text-sand">{{ slot.day }}</dt>
+                    <dd [class]="slot.closed ? 'text-gold-400' : 'text-cream'">{{ slot.time }}</dd>
+                  </div>
+                }
+              </dl>
+            </div>
+          </div>
+
           <!-- Form -->
           <div class="lg:col-span-3">
             <form
               [formGroup]="form"
               (ngSubmit)="submit()"
               novalidate
-              class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-brand-100 sm:p-8"
+              class="rounded-2xl border border-gold-400/15 bg-navy-800/50 p-6 backdrop-blur sm:p-8"
               aria-labelledby="contact-heading"
             >
-              <h3 id="contact-heading" class="sr-only">Consultation request form</h3>
+              <h3 id="contact-heading" class="font-serif text-xl font-semibold text-white">
+                <i class="fas fa-paper-plane mr-2 text-gold-400"></i> Send a Message
+              </h3>
+              <p class="mt-1 text-sm text-sand">Fill out the form and {{ firm.principal }} will respond within 24 hours.</p>
 
               @if (submitted()) {
                 <div
-                  class="mb-6 flex items-start gap-3 rounded-md bg-green-50 p-4 text-sm text-green-800 ring-1 ring-green-200"
+                  class="mt-6 flex items-start gap-3 rounded-md border border-gold-400/40 bg-gold-400/10 p-4 text-sm text-gold-300"
                   role="status"
                 >
-                  <svg class="mt-0.5 h-5 w-5 flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Thank you — your request has been received. A member of our team will be in touch shortly.</span>
+                  <i class="fas fa-check-circle mt-0.5 text-gold-400" aria-hidden="true"></i>
+                  <span>Thank you — your message has been received. {{ firm.principal }} will be in touch within 24 hours.</span>
                 </div>
               }
 
-              <div class="grid gap-6 sm:grid-cols-2">
+              <div class="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label for="name" class="block text-sm font-medium text-brand-800">
-                    Full name <span class="text-red-600" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    formControlName="name"
-                    autocomplete="name"
-                    [class]="fieldClass('name')"
-                    [attr.aria-invalid]="isInvalid('name')"
-                    [attr.aria-describedby]="isInvalid('name') ? 'name-error' : null"
-                  />
-                  @if (isInvalid('name')) {
-                    <p id="name-error" class="mt-1 text-xs text-red-600">Please enter your name.</p>
+                  <label for="firstName" class="block text-sm font-medium text-cream">First name <span class="text-gold-400">*</span></label>
+                  <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name"
+                    [class]="fieldClass('firstName')" [attr.aria-invalid]="isInvalid('firstName')" />
+                  @if (isInvalid('firstName')) {
+                    <p class="mt-1 text-xs text-red-400">Please enter your first name.</p>
                   }
                 </div>
-
                 <div>
-                  <label for="email" class="block text-sm font-medium text-brand-800">
-                    Email <span class="text-red-600" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    formControlName="email"
-                    autocomplete="email"
-                    [class]="fieldClass('email')"
-                    [attr.aria-invalid]="isInvalid('email')"
-                    [attr.aria-describedby]="isInvalid('email') ? 'email-error' : null"
-                  />
+                  <label for="lastName" class="block text-sm font-medium text-cream">Last name <span class="text-gold-400">*</span></label>
+                  <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name"
+                    [class]="fieldClass('lastName')" [attr.aria-invalid]="isInvalid('lastName')" />
+                  @if (isInvalid('lastName')) {
+                    <p class="mt-1 text-xs text-red-400">Please enter your last name.</p>
+                  }
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-cream">Email <span class="text-gold-400">*</span></label>
+                  <input id="email" type="email" formControlName="email" autocomplete="email"
+                    [class]="fieldClass('email')" [attr.aria-invalid]="isInvalid('email')" />
                   @if (isInvalid('email')) {
-                    <p id="email-error" class="mt-1 text-xs text-red-600">Enter a valid email address.</p>
+                    <p class="mt-1 text-xs text-red-400">Enter a valid email address.</p>
                   }
                 </div>
-
                 <div>
-                  <label for="phone" class="block text-sm font-medium text-brand-800">Phone</label>
-                  <input
-                    id="phone"
-                    type="tel"
-                    formControlName="phone"
-                    autocomplete="tel"
-                    [class]="fieldClass('phone')"
-                  />
-                </div>
-
-                <div>
-                  <label for="practiceArea" class="block text-sm font-medium text-brand-800">
-                    Practice area <span class="text-red-600" aria-hidden="true">*</span>
-                  </label>
-                  <select
-                    id="practiceArea"
-                    formControlName="practiceArea"
-                    [class]="fieldClass('practiceArea')"
-                    [attr.aria-invalid]="isInvalid('practiceArea')"
-                  >
-                    <option value="" disabled>Select an area…</option>
-                    @for (area of practiceAreas; track area.id) {
-                      <option [value]="area.id">{{ area.title }}</option>
-                    }
-                    <option value="other">Other / Not sure</option>
-                  </select>
-                  @if (isInvalid('practiceArea')) {
-                    <p class="mt-1 text-xs text-red-600">Please choose a practice area.</p>
-                  }
+                  <label for="phone" class="block text-sm font-medium text-cream">Phone</label>
+                  <input id="phone" type="tel" formControlName="phone" autocomplete="tel" [class]="fieldClass('phone')" />
                 </div>
               </div>
 
-              <div class="mt-6">
-                <label for="message" class="block text-sm font-medium text-brand-800">
-                  How can we help? <span class="text-red-600" aria-hidden="true">*</span>
-                </label>
-                <textarea
-                  id="message"
-                  rows="5"
-                  formControlName="message"
-                  [class]="fieldClass('message')"
-                  [attr.aria-invalid]="isInvalid('message')"
-                  [attr.aria-describedby]="isInvalid('message') ? 'message-error' : null"
-                ></textarea>
-                @if (isInvalid('message')) {
-                  <p id="message-error" class="mt-1 text-xs text-red-600">
-                    Please share a few details (at least 10 characters).
-                  </p>
+              <div class="mt-5">
+                <label for="practiceArea" class="block text-sm font-medium text-cream">Legal area <span class="text-gold-400">*</span></label>
+                <select id="practiceArea" formControlName="practiceArea" [class]="fieldClass('practiceArea')" [attr.aria-invalid]="isInvalid('practiceArea')">
+                  <option value="" disabled>Select a practice area…</option>
+                  @for (area of practiceAreas; track area.id) {
+                    <option [value]="area.title">{{ area.title }}</option>
+                  }
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Other">Other</option>
+                </select>
+                @if (isInvalid('practiceArea')) {
+                  <p class="mt-1 text-xs text-red-400">Please choose a legal area.</p>
                 }
               </div>
 
-              <p class="mt-4 text-xs text-brand-500">
+              <div class="mt-5">
+                <label for="message" class="block text-sm font-medium text-cream">Your message <span class="text-gold-400">*</span></label>
+                <textarea id="message" rows="5" formControlName="message" [class]="fieldClass('message')"
+                  [attr.aria-invalid]="isInvalid('message')" placeholder="Briefly describe your legal matter…"></textarea>
+                @if (isInvalid('message')) {
+                  <p class="mt-1 text-xs text-red-400">Please share a few details (at least 10 characters).</p>
+                }
+              </div>
+
+              <p class="mt-4 text-xs text-stone">
                 Submitting this form does not create an attorney–client relationship. Please do not
                 include confidential or time-sensitive information.
               </p>
 
               <button
                 type="submit"
-                class="mt-6 w-full rounded-sm bg-brand-900 px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 sm:w-auto"
+                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-6 py-4 text-base font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 sm:w-auto"
               >
-                Request Consultation
+                <i class="fas fa-paper-plane"></i> Send Message
               </button>
             </form>
           </div>
-
-          <!-- Office info -->
-          <aside class="lg:col-span-2">
-            <div class="h-full rounded-2xl bg-brand-900 p-8 text-white">
-              <h3 class="font-serif text-xl font-semibold">Our Office</h3>
-              <dl class="mt-6 space-y-6 text-sm">
-                <div class="flex gap-4">
-                  <svg class="h-6 w-6 flex-none text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11z" />
-                    <circle cx="12" cy="10" r="2.5" />
-                  </svg>
-                  <div>
-                    <dt class="font-semibold text-brand-100">Address</dt>
-                    <dd class="mt-1 text-brand-300">
-                      {{ firm.address.line1 }}, {{ firm.address.line2 }}<br />
-                      {{ firm.address.city }}, {{ firm.address.state }} {{ firm.address.zip }}
-                    </dd>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <svg class="h-6 w-6 flex-none text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h2.5l2 5-2 1.5a11 11 0 0 0 5 5l1.5-2 5 2V20a2 2 0 0 1-2 2A16 16 0 0 1 3 5z" />
-                  </svg>
-                  <div>
-                    <dt class="font-semibold text-brand-100">Phone</dt>
-                    <dd class="mt-1">
-                      <a [href]="'tel:' + firm.phone" class="text-brand-300 transition-colors hover:text-gold-400">{{ firm.phone }}</a>
-                    </dd>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <svg class="h-6 w-6 flex-none text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
-                  </svg>
-                  <div>
-                    <dt class="font-semibold text-brand-100">Email</dt>
-                    <dd class="mt-1">
-                      <a [href]="'mailto:' + firm.email" class="text-brand-300 transition-colors hover:text-gold-400">{{ firm.email }}</a>
-                    </dd>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <svg class="h-6 w-6 flex-none text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
-                  </svg>
-                  <div>
-                    <dt class="font-semibold text-brand-100">Hours</dt>
-                    <dd class="mt-1 text-brand-300">{{ firm.hours }}</dd>
-                  </div>
-                </div>
-              </dl>
-
-              <!-- Map placeholder -->
-              <div class="mt-8 overflow-hidden rounded-lg ring-1 ring-brand-700">
-                <iframe
-                  title="Map to our office"
-                  class="h-48 w-full border-0 grayscale"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=-74.014%2C40.706%2C-74.006%2C40.713&layer=mapnik&marker=40.7095%2C-74.0107"
-                ></iframe>
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -235,21 +175,22 @@ import { FIRM, PRACTICE_AREAS } from '../../data/firm';
 export class Contact {
   private readonly fb = inject(FormBuilder);
 
-  /** Show the centered section heading (suppressed when a page banner titles the page). */
   readonly showHeading = input(true);
   protected readonly firm = FIRM;
   protected readonly practiceAreas = PRACTICE_AREAS;
+  protected readonly channels = CONTACT_CHANNELS;
+  protected readonly hours = OFFICE_HOURS;
   protected readonly submitted = signal(false);
 
   protected readonly form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.minLength(2)]],
+    firstName: ['', [Validators.required, Validators.minLength(2)]],
+    lastName: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
     phone: [''],
     practiceArea: ['', [Validators.required]],
     message: ['', [Validators.required, Validators.minLength(10)]],
   });
 
-  /** True once a control is invalid AND the user has interacted with it. */
   protected isInvalid(name: string): boolean {
     const control = this.form.get(name);
     return !!control && control.invalid && (control.touched || control.dirty);
@@ -257,10 +198,10 @@ export class Contact {
 
   protected fieldClass(name: string): string {
     const base =
-      'mt-1 block w-full rounded-md border bg-white px-3 py-2.5 text-sm text-brand-900 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-gold-400';
+      'mt-1 block w-full rounded-md border bg-navy-900/70 px-3 py-2.5 text-sm text-cream placeholder:text-stone shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-gold-400';
     return this.isInvalid(name)
-      ? `${base} border-red-400 focus:border-red-400`
-      : `${base} border-brand-200 focus:border-gold-400`;
+      ? `${base} border-red-400/60 focus:border-red-400`
+      : `${base} border-gold-400/20 focus:border-gold-400`;
   }
 
   protected submit(): void {
@@ -268,10 +209,16 @@ export class Contact {
       this.form.markAllAsTouched();
       return;
     }
-
     // No backend wired up — log the payload and confirm to the user.
     console.log('Consultation request:', this.form.getRawValue());
     this.submitted.set(true);
-    this.form.reset({ name: '', email: '', phone: '', practiceArea: '', message: '' });
+    this.form.reset({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      practiceArea: '',
+      message: '',
+    });
   }
 }
