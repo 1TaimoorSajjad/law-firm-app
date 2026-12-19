@@ -33,8 +33,12 @@ const OFFICE_ADDRESS = {
  */
 const MAP_QUERY = 'F-8 Markaz, Islamabad';
 
-/** Public firm email. Placeholder on a reserved domain, which never delivers. */
-const FIRM_EMAIL = 'info@firm-domain.example';
+/**
+ * Public email: Arslan's own address, at Taimoor's request (2026-12-19), until
+ * the firm has an address on its own domain. Same inbox as DEFAULT_TO in
+ * src/server/contact.ts.
+ */
+const FIRM_EMAIL = 'arslanbukhari.as@gmail.com';
 
 /** WhatsApp number in international format, digits only. Assumed to be the office mobile. */
 const WHATSAPP_NUMBER = '923354803060';
