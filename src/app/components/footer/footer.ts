@@ -13,14 +13,9 @@ import { FIRM, NAV_LINKS, PRACTICE_AREAS } from '../../data/firm';
         <div class="grid gap-12 lg:grid-cols-4">
           <!-- Brand -->
           <div class="lg:col-span-1">
-            <a routerLink="/" class="flex items-center gap-3 text-white">
-              <span class="flex h-11 w-11 items-center justify-center rounded-md bg-gradient-to-br from-gold-400 to-gold-500 text-navy-950" aria-hidden="true">
-                <i class="fas fa-balance-scale text-lg"></i>
-              </span>
-              <span class="flex flex-col leading-tight">
-                <span class="font-serif text-lg font-semibold">{{ firm.shortName }}</span>
-                <span class="text-[0.6rem] uppercase tracking-[0.2em] text-sand">Associates</span>
-              </span>
+            <a routerLink="/" class="inline-flex items-center">
+              <img src="logo.svg" alt="" width="176" height="48" class="h-12 w-auto" />
+              <span class="sr-only">{{ firm.name }} — home</span>
             </a>
             <p class="mt-4 text-sm leading-relaxed">
               Expert legal counsel across Corporate, Civil, Criminal, and Family Law in
