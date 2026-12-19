@@ -103,6 +103,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Home', path: '' },
   { label: 'Practice Areas', path: 'practice-areas' },
   { label: 'About', path: 'about' },
+  { label: 'Careers', path: 'careers' },
   { label: 'Contact', path: 'contact' },
 ];
 
@@ -358,6 +359,21 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     description: 'Connect professionally',
   },
 ];
+
+/** Careers page copy. There are no listed openings: applicants email a CV. */
+export const CAREERS = {
+  subtitle: `Interested in working with ${FIRM.name}? Send us your CV.`,
+  heading: 'Build Your Legal Career With Us',
+  intro:
+    'We are always glad to hear from advocates, associates, legal interns, and support staff who share our commitment to integrity and careful, client-first work.',
+  emailSubject: 'CV for Bukhari Law Associates',
+  include: [
+    'Your CV, attached as a PDF or Word file',
+    'The kind of role you are interested in',
+    'Your areas of legal interest or experience',
+    'A phone number where we can reach you',
+  ],
+};
 
 export const OFFICE_HOURS = [
   { day: 'Monday — Friday', time: '9:00 AM – 6:00 PM', closed: false },

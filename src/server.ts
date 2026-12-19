@@ -6,6 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { handleContact } from './server/contact';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -13,16 +14,13 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Contact form endpoint. Also deployed as a Vercel function (api/contact.ts);
+ * both use the same handler in src/server/contact.ts.
  */
+app.post('/api/contact', express.json({ limit: '20kb' }), async (req, res) => {
+  const result = await handleContact(req.body, req.ip ?? 'unknown');
+  res.status(result.status).json(result.body);
+});
 
 /**
  * Serve static files from /browser
