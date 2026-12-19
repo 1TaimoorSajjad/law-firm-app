@@ -26,19 +26,16 @@ import { FIRM, NAV_LINKS } from '../../data/firm';
         <!-- Logo / wordmark -->
         <a
           routerLink="/"
-          class="flex items-center gap-3 text-white"
-          [attr.aria-label]="firm.name + ' — home'"
+          class="flex items-center"
         >
-          <span
-            class="flex h-11 w-11 items-center justify-center rounded-md bg-gradient-to-br from-gold-400 to-gold-500 text-navy-950"
-            aria-hidden="true"
-          >
-            <i class="fas fa-balance-scale text-lg"></i>
-          </span>
-          <span class="flex flex-col leading-tight">
-            <span class="font-serif text-lg font-semibold tracking-wide sm:text-xl">{{ firm.shortName }}</span>
-            <span class="text-[0.6rem] uppercase tracking-[0.2em] text-sand">Associates · Advocates</span>
-          </span>
+          <img
+            src="logo.svg"
+            alt=""
+            width="161"
+            height="44"
+            class="h-10 w-auto sm:h-11"
+          />
+          <span class="sr-only">{{ firm.name }} — home</span>
         </a>
 
         <!-- Desktop nav -->
