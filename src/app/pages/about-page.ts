@@ -1,113 +1,144 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PageBanner } from '../components/page-banner/page-banner';
-import { Experience } from '../components/experience/experience';
-import { Education } from '../components/education/education';
-import { Skills } from '../components/skills/skills';
+import { OfficeLocation } from '../components/office-location/office-location';
 import { CtaBand } from '../components/cta-band/cta-band';
-import { FIRM, STATS } from '../data/firm';
+import { FIRM, PRACTICE_AREAS, PRINCIPAL_PROFILE, PRINCIPLES } from '../data/firm';
 
 @Component({
   selector: 'app-about-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageBanner, Experience, Education, Skills, CtaBand],
+  imports: [RouterLink, PageBanner, OfficeLocation, CtaBand],
   template: `
     <app-page-banner
-      title="About"
-      [subtitle]="'Founding partner of ' + firm.name + ', practicing in ' + firm.location + '.'"
+      title="About the Firm"
+      [subtitle]="firm.name + ' is a law firm in ' + firm.jurisdiction + ' advising individuals, families and businesses.'"
     />
 
-    <!-- Bio -->
-    <section class="bg-navy-950 py-24 sm:py-28">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-start gap-14 lg:grid-cols-12">
-          <!-- Portrait + values -->
-          <div class="lg:col-span-5">
-            <div class="relative mx-auto max-w-sm">
-              <div class="absolute -inset-4 rounded-2xl bg-gradient-to-br from-gold-400/25 to-transparent blur-2xl" aria-hidden="true"></div>
-              <img
-                src="bukhari-portfolio.jpeg"
-                [alt]="'Portrait of ' + firm.principal"
-                class="relative w-full rounded-2xl border border-gold-400/40 object-cover shadow-2xl"
-                width="480"
-                height="600"
-              />
+    <!-- The firm -->
+    <section class="bg-navy-950 py-24 sm:py-28" aria-labelledby="firm-heading">
+      <div class="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">The firm</p>
+          <h2 id="firm-heading" class="mt-3 font-serif text-3xl font-semibold sm:text-4xl">
+            <span class="text-gradient-gold">A {{ firm.jurisdiction }} practice for individuals, families and businesses</span>
+          </h2>
+          <div class="mt-6 space-y-4 text-lg leading-relaxed text-cream/90">
+            <p>
+              {{ firm.name }} was founded in {{ firm.founded }} by {{ firm.principal }}, Advocate High
+              Court. The firm advises clients and represents them before the Civil, Family and District
+              Courts and the High Court.
+            </p>
+            <p>
+              Its work covers {{ practiceList }}: from property and contract disputes to bail, custody
+              and inheritance matters, and from contract drafting to regulatory compliance for
+              businesses.
+            </p>
+            <p>
+              Clients deal directly with their advocate, receive clear advice on their options and
+              costs, and can expect their matter to be handled in confidence.
+            </p>
+          </div>
+          <a
+            routerLink="/practice-areas"
+            class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition-colors hover:text-gold-300"
+          >
+            See our practice areas <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <ul class="grid content-start gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          @for (item of principles; track item.title) {
+            <li class="flex gap-4 rounded-xl border border-gold-400/15 bg-navy-800/50 p-5 backdrop-blur">
+              <i [class]="item.icon" class="mt-1 w-5 text-gold-400" aria-hidden="true"></i>
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-white">{{ item.title }}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-sand">{{ item.description }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Founding partner -->
+    <section class="bg-navy-900 py-24 sm:py-28" aria-labelledby="partner-heading">
+      <div class="mx-auto grid max-w-7xl items-start gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-4">
+          <img
+            src="bukhari-portfolio.jpeg"
+            [alt]="'Portrait of ' + firm.principal"
+            class="mx-auto w-full max-w-xs rounded-2xl border border-gold-400/30 object-cover shadow-2xl lg:max-w-none"
+            width="480"
+            height="600"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="lg:col-span-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Founding partner</p>
+          <h2 id="partner-heading" class="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            {{ firm.principal }}
+          </h2>
+          <p class="mt-1 text-gold-300">{{ firm.principalTitle }}</p>
+
+          <p class="mt-6 text-lg leading-relaxed text-cream/90">
+            {{ firm.principal }} began legal practice in 2015 at Syed Law Associates in Chiniot, and
+            practised as an associate in Islamabad before founding {{ firm.name }} in
+            {{ firm.founded }}. {{ firm.principal }} holds an LLM in International and Maritime Law
+            from Bahria University.
+          </p>
+
+          <div class="mt-10 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 class="flex items-center gap-2 font-serif text-lg font-semibold text-white">
+                <i class="fas fa-graduation-cap text-gold-400" aria-hidden="true"></i> Qualifications
+              </h3>
+              <ul class="mt-4 space-y-2.5">
+                @for (item of profile.qualifications; track item) {
+                  <li class="flex gap-3 text-sm text-sand">
+                    <i class="fas fa-angle-right mt-1 flex-none text-gold-400" aria-hidden="true"></i>
+                    <span>{{ item }}</span>
+                  </li>
+                }
+              </ul>
             </div>
-            <div class="mt-6 grid grid-cols-2 gap-3">
-              @for (value of values; track value.label) {
-                <div class="flex items-center gap-3 rounded-xl border border-gold-400/15 bg-navy-800/50 px-4 py-3 backdrop-blur">
-                  <i [class]="value.icon" class="text-gold-400" aria-hidden="true"></i>
-                  <span class="text-sm font-medium text-cream">{{ value.label }}</span>
-                </div>
-              }
+            <div>
+              <h3 class="flex items-center gap-2 font-serif text-lg font-semibold text-white">
+                <i class="fas fa-briefcase text-gold-400" aria-hidden="true"></i> Professional background
+              </h3>
+              <ul class="mt-4 space-y-2.5">
+                @for (item of profile.background; track item) {
+                  <li class="flex gap-3 text-sm text-sand">
+                    <i class="fas fa-angle-right mt-1 flex-none text-gold-400" aria-hidden="true"></i>
+                    <span>{{ item }}</span>
+                  </li>
+                }
+              </ul>
             </div>
           </div>
 
-          <!-- Text -->
-          <div class="lg:col-span-7">
-            <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">
-              <i class="fas fa-user"></i> About {{ firm.principal }}
-            </span>
-            <h2 class="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
-              <span class="text-gradient-gold">Committed to Excellence in Legal Practice</span>
-            </h2>
-
-            <div class="mt-6 space-y-4 text-lg leading-relaxed text-cream/90">
-              <p>
-                I am <strong class="text-gold-300">{{ firm.principal }}</strong>, a highly dedicated
-                legal professional with over <strong class="text-gold-300">9 years</strong> of
-                combined experience in the legal field. As the Founding Partner of
-                {{ firm.name }}, I have built a reputation for delivering strategic,
-                results-driven legal counsel across a broad spectrum of practice areas.
-              </p>
-              <p>
-                My journey in law began at Syed Law Associates in Chiniot (2015), where I developed
-                a strong foundation in legal research, court procedures, and client advocacy. Over
-                the years, I have represented clients before Civil Courts, Family Courts, District
-                Courts, and the High Court — amassing experience in over
-                <strong class="text-gold-300">40 cases</strong> across multiple jurisdictions.
-              </p>
-              <p>
-                With an LLM in International and Maritime Law from Bahria University and an LLB
-                (Honors) from G.C.U.F, I combine academic depth with practical expertise to navigate
-                complex legal landscapes for my clients in {{ firm.jurisdiction }} and beyond.
-              </p>
-            </div>
-
-            <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              @for (stat of stats; track stat.label) {
-                <div class="rounded-xl border border-gold-400/15 bg-navy-800/50 p-4 text-center backdrop-blur">
-                  <dt class="font-serif text-2xl font-semibold text-white">{{ stat.value }}</dt>
-                  <dd class="mt-1 text-xs text-sand">{{ stat.label }}</dd>
-                </div>
-              }
-            </dl>
-
-            <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a [href]="firm.phoneHref" class="inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-7 py-3.5 text-sm font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5">
-                <i class="fas fa-phone-alt"></i> Book Consultation
-              </a>
-              <a [href]="'mailto:' + firm.email" class="inline-flex items-center justify-center gap-2 rounded-md border border-gold-400/40 px-7 py-3.5 text-sm font-semibold text-gold-400 transition-colors hover:border-gold-400 hover:text-gold-300">
-                <i class="fas fa-envelope"></i> Send Email
-              </a>
-            </div>
-          </div>
+          <a
+            [href]="firm.linkedin"
+            target="_blank"
+            rel="noopener"
+            class="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition-colors hover:text-gold-300"
+          >
+            <i class="fab fa-linkedin" aria-hidden="true"></i> {{ firm.principal }} on LinkedIn
+          </a>
         </div>
       </div>
     </section>
 
-    <app-experience />
-    <app-education />
-    <app-skills />
+    <app-office-location />
     <app-cta-band />
   `,
 })
 export class AboutPage {
   protected readonly firm = FIRM;
-  protected readonly stats = STATS;
-  protected readonly values = [
-    { icon: 'fas fa-shield-alt', label: 'Integrity' },
-    { icon: 'fas fa-handshake', label: 'Client-First' },
-    { icon: 'fas fa-bullseye', label: 'Precision' },
-    { icon: 'fas fa-lightbulb', label: 'Strategy' },
-  ];
+  protected readonly principles = PRINCIPLES;
+  protected readonly profile = PRINCIPAL_PROFILE;
+  protected readonly practiceList = PRACTICE_AREAS.map((area) => area.title.toLowerCase())
+    .join(', ')
+    .replace(/, ([^,]*)$/, ' and $1');
 }

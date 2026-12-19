@@ -12,14 +12,12 @@ import { PRACTICE_AREAS } from '../../data/firm';
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if (showHeading()) {
           <div class="mx-auto max-w-2xl text-center">
-            <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">
-              <i class="fas fa-scale-balanced"></i> Practice Areas
-            </span>
-            <h2 class="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
-              <span class="text-gradient-gold">Comprehensive Legal Services</span>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Practice areas</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold sm:text-4xl">
+              <span class="text-gradient-gold">What we can help with</span>
             </h2>
             <p class="mt-4 text-lg text-sand">
-              Expert representation across the disciplines that matter most to businesses and families.
+              Advice and court representation for individuals, families and businesses in four areas of law.
             </p>
           </div>
         }
@@ -27,14 +25,8 @@ import { PRACTICE_AREAS } from '../../data/firm';
         <ul class="grid gap-8 lg:grid-cols-2" [class.mt-16]="showHeading()">
           @for (area of practiceAreas; track area.id) {
             <li
-              class="group relative flex flex-col rounded-2xl border bg-navy-800/60 p-8 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/40"
-              [class]="area.featured ? 'border-gold-400/40' : 'border-gold-400/15 hover:border-gold-400/40'"
+              class="group relative flex flex-col rounded-2xl border border-gold-400/15 bg-navy-800/60 p-8 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-400/40 hover:shadow-2xl hover:shadow-black/40"
             >
-              @if (area.featured) {
-                <span class="absolute right-6 top-6 rounded-full bg-gold-400/15 px-3 py-1 text-xs font-semibold text-gold-400">
-                  Featured
-                </span>
-              }
               <span
                 class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400/20 to-gold-500/10 text-gold-400 transition-colors group-hover:from-gold-400 group-hover:to-gold-500 group-hover:text-navy-950"
                 aria-hidden="true"

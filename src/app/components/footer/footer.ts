@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FIRM, NAV_LINKS, PRACTICE_AREAS } from '../../data/firm';
+import { FIRM, NAV_LINKS, OFFICE_HOURS, PRACTICE_AREAS } from '../../data/firm';
 
 /** Site footer: navigation, contact, social, copyright, and disclaimer. */
 @Component({
@@ -14,12 +14,16 @@ import { FIRM, NAV_LINKS, PRACTICE_AREAS } from '../../data/firm';
           <!-- Brand -->
           <div class="lg:col-span-1">
             <a routerLink="/" class="inline-flex items-center">
-              <img src="logo.svg" alt="" width="176" height="48" class="h-12 w-auto" />
+              <img src="logo-mark.svg" alt="" width="64" height="64" class="h-12 w-auto" />
+              <span class="ml-2.5 flex flex-col leading-none" aria-hidden="true">
+                <span class="text-gradient-gold font-serif text-base font-semibold uppercase tracking-[0.08em] whitespace-nowrap sm:text-lg">Arslan Bukhari</span>
+                <span class="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-cream">Law Associates</span>
+              </span>
               <span class="sr-only">{{ firm.name }} — home</span>
             </a>
             <p class="mt-4 text-sm leading-relaxed">
-              Expert legal counsel across Corporate, Civil, Criminal, and Family Law in
-              {{ firm.location }}.
+              Advocates and legal consultants in {{ firm.jurisdiction }}, advising on civil,
+              corporate &amp; commercial, criminal and family law.
             </p>
             <div class="mt-6 flex gap-3">
               <a [href]="firm.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"
@@ -29,6 +33,10 @@ import { FIRM, NAV_LINKS, PRACTICE_AREAS } from '../../data/firm';
               <a [href]="'mailto:' + firm.email" aria-label="Email"
                 class="flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/20 text-sand transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-navy-950">
                 <i class="fas fa-envelope"></i>
+              </a>
+              <a [href]="firm.whatsappHref" target="_blank" rel="noopener" aria-label="WhatsApp"
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/20 text-sand transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-navy-950">
+                <i class="fab fa-whatsapp"></i>
               </a>
               <a [href]="firm.phoneHref" aria-label="Phone"
                 class="flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/20 text-sand transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-navy-950">
@@ -71,8 +79,17 @@ import { FIRM, NAV_LINKS, PRACTICE_AREAS } from '../../data/firm';
             <address class="mt-4 space-y-3 text-sm not-italic">
               <p><a [href]="firm.phoneHref" class="inline-flex items-center gap-2 transition-colors hover:text-gold-400"><i class="fas fa-phone-alt text-gold-500"></i>{{ firm.phone }}</a></p>
               <p><a [href]="'mailto:' + firm.email" class="inline-flex items-center gap-2 transition-colors hover:text-gold-400"><i class="fas fa-envelope text-gold-500"></i>{{ firm.email }}</a></p>
-              <p class="inline-flex items-center gap-2"><i class="fas fa-map-marker-alt text-gold-500"></i>{{ firm.location }}</p>
-              <p class="inline-flex items-center gap-2"><i class="fas fa-clock text-gold-500"></i>Mon–Fri: 9AM – 6PM</p>
+              <p><a [href]="firm.mapLink" target="_blank" rel="noopener" class="inline-flex items-start gap-2 transition-colors hover:text-gold-400"><i class="fas fa-map-marker-alt mt-1 text-gold-500"></i>{{ firm.addressLine }}</a></p>
+              <div class="flex items-start gap-2"><i class="fas fa-clock mt-1 text-gold-500"></i>
+                <dl class="space-y-1.5">
+                  @for (slot of hours; track slot.day) {
+                    <div>
+                      <dt class="text-cream/80">{{ slot.day }}</dt>
+                      <dd>{{ slot.time }}</dd>
+                    </div>
+                  }
+                </dl>
+              </div>
             </address>
           </div>
         </div>
@@ -97,6 +114,7 @@ import { FIRM, NAV_LINKS, PRACTICE_AREAS } from '../../data/firm';
 export class Footer {
   protected readonly firm = FIRM;
   protected readonly navLinks = NAV_LINKS;
+  protected readonly hours = OFFICE_HOURS;
   protected readonly practiceAreas = PRACTICE_AREAS;
   protected readonly year = new Date().getFullYear();
 }

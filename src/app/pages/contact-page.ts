@@ -9,7 +9,7 @@ import { Contact } from '../components/contact/contact';
   template: `
     <app-page-banner
       title="Contact"
-      subtitle="Ready to discuss your legal matter? Schedule a consultation — response within 24 hours."
+      subtitle="Book a consultation by phone, WhatsApp or the form below. We reply within one working day."
     />
     <app-contact [showHeading]="false" />
   `,

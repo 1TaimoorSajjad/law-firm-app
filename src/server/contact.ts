@@ -32,7 +32,7 @@ export interface ContactResult {
 
 /** Kept in sync with FIRM.email in src/app/data/firm.ts. */
 const DEFAULT_TO = 'arslanbukhari.as@gmail.com';
-const DEFAULT_FROM = 'Bukhari Law Website <onboarding@resend.dev>';
+const DEFAULT_FROM = 'Arslan Bukhari Law Website <onboarding@resend.dev>';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const LIMITS = {

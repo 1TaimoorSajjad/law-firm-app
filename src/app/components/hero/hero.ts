@@ -1,24 +1,17 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnDestroy,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FIRM, STATS } from '../../data/firm';
+import { FIRM, OFFICE_HOURS, PRACTICE_AREAS } from '../../data/firm';
 
-/** Full-height hero with portrait, rotating title, and key statistics. */
+/**
+ * Home hero: what the firm does and where, the practice areas at a glance,
+ * the ways to book a consultation, and an office card with address and hours.
+ */
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
-    <section
-      id="home"
-      class="relative flex min-h-screen items-center overflow-hidden bg-navy-950"
-    >
-      <!-- Layered backdrop -->
+    <section id="home" class="relative overflow-hidden bg-navy-950">
       <div
         class="absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800"
         aria-hidden="true"
@@ -29,120 +22,115 @@ import { FIRM, STATS } from '../../data/firm';
         aria-hidden="true"
       ></div>
 
-      <div class="relative mx-auto w-full max-w-7xl px-4 py-32 sm:px-6 lg:px-8">
+      <div class="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-36 sm:px-6 lg:px-8 lg:pb-28 lg:pt-44">
         <div class="grid items-center gap-12 lg:grid-cols-12">
-          <!-- Text -->
+          <!-- What the firm does -->
           <div class="animate-fade-in-up lg:col-span-7">
-            <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">
-              <span class="h-2 w-2 rounded-full bg-gold-400"></span>
-              {{ firm.principalTitle }}
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
+              {{ firm.tagline }}
             </p>
 
-            <h1 class="font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
-              {{ firm.principal }}
+            <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl">
+              Legal advice and representation for individuals, families and businesses in
+              {{ firm.jurisdiction }}
             </h1>
 
-            <p class="mt-4 flex min-h-[2rem] items-center text-xl font-medium text-gold-300 sm:text-2xl">
-              <span>{{ displayText() }}</span>
-              <span class="ml-0.5 inline-block w-0.5 animate-pulse bg-gold-400 text-transparent">|</span>
-            </p>
-
             <p class="mt-6 max-w-2xl text-lg leading-relaxed text-cream/90">
-              Highly dedicated legal professional with LLB (Honors) and LLM, bringing
-              <strong class="text-gold-300">9+ years</strong> of combined legal experience.
-              Specializing in Corporate &amp; Commercial Law with a proven track record across
-              Islamabad's District, High, and Civil Courts.
+              {{ firm.name }} advises clients and appears before the District Courts and the High
+              Court in civil, corporate &amp; commercial, criminal and family matters.
             </p>
 
-            <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Practice areas">
+              @for (area of practiceAreas; track area.id) {
+                <li>
+                  <a
+                    routerLink="/practice-areas"
+                    class="inline-flex items-center gap-2 rounded-full border border-gold-400/25 bg-navy-800/50 px-3.5 py-1.5 text-sm text-cream transition-colors hover:border-gold-400/60 hover:text-gold-300"
+                  >
+                    <i [class]="area.icon" class="text-xs text-gold-400" aria-hidden="true"></i>
+                    {{ area.title }}
+                  </a>
+                </li>
+              }
+            </ul>
+
+            <div class="mt-10 flex flex-col gap-3 sm:flex-row">
               <a
                 routerLink="/contact"
-                class="inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-8 py-4 text-base font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+                class="inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-7 py-4 text-base font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
               >
-                <i class="fas fa-phone-alt"></i>
-                Schedule Consultation
+                <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                Book a Consultation
               </a>
               <a
-                routerLink="/about"
-                class="inline-flex items-center justify-center gap-2 rounded-md border border-gold-400/40 px-8 py-4 text-base font-semibold text-gold-400 backdrop-blur transition-colors hover:border-gold-400 hover:text-gold-300"
+                [href]="firm.whatsappHref"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center justify-center gap-2 rounded-md border border-gold-400/40 px-7 py-4 text-base font-semibold text-gold-400 transition-colors hover:border-gold-400 hover:text-gold-300"
               >
-                <i class="fas fa-user"></i>
-                Learn More
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                WhatsApp
+              </a>
+              <a
+                [href]="firm.phoneHref"
+                class="inline-flex items-center justify-center gap-2 rounded-md border border-gold-400/40 px-7 py-4 text-base font-semibold text-gold-400 transition-colors hover:border-gold-400 hover:text-gold-300"
+              >
+                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                {{ firm.phone }}
               </a>
             </div>
           </div>
 
-          <!-- Portrait -->
-          <div class="flex justify-center lg:col-span-5">
-            <div class="relative">
-              <div class="absolute -inset-4 rounded-full bg-gradient-to-br from-gold-400/30 to-transparent blur-2xl" aria-hidden="true"></div>
-              <img
-                src="bukhari-portfolio.jpeg"
-                [alt]="'Portrait of ' + firm.principal"
-                class="animate-float relative h-80 w-80 rounded-full border-2 border-gold-400/50 object-cover object-top shadow-2xl sm:h-96 sm:w-96 lg:h-[28rem] lg:w-[28rem]"
-                width="448"
-                height="448"
-              />
-            </div>
-          </div>
-        </div>
+          <!-- Office card -->
+          <aside
+            class="rounded-2xl border border-gold-400/20 bg-navy-800/60 p-7 shadow-2xl shadow-black/30 backdrop-blur lg:col-span-5"
+            aria-labelledby="hero-office-heading"
+          >
+            <h2 id="hero-office-heading" class="font-serif text-xl font-semibold text-white">
+              Visit our office
+            </h2>
 
-        <!-- Stats -->
-        <dl class="mt-16 grid grid-cols-2 gap-4 border-t border-gold-400/15 pt-10 sm:grid-cols-4 sm:gap-8">
-          @for (stat of stats; track stat.label) {
-            <div class="text-center sm:text-left">
-              <div class="mb-2 text-gold-400"><i [class]="stat.icon" class="text-2xl"></i></div>
-              <dt class="font-serif text-3xl font-semibold text-white sm:text-4xl">{{ stat.value }}</dt>
-              <dd class="mt-1 text-sm text-sand">{{ stat.label }}</dd>
+            <address class="mt-5 space-y-4 text-sm not-italic">
+              <p class="flex gap-3">
+                <i class="fas fa-map-marker-alt mt-1 w-4 text-gold-400" aria-hidden="true"></i>
+                <span>
+                  <span class="block text-cream">{{ firm.addressLine }}</span>
+                  <a [href]="firm.mapLink" target="_blank" rel="noopener" class="text-gold-400 hover:text-gold-300">
+                    Get directions
+                  </a>
+                </span>
+              </p>
+              <p class="flex gap-3">
+                <i class="fas fa-phone-alt mt-1 w-4 text-gold-400" aria-hidden="true"></i>
+                <a [href]="firm.phoneHref" class="text-cream hover:text-gold-300">{{ firm.phone }}</a>
+              </p>
+              <p class="flex gap-3">
+                <i class="fas fa-envelope mt-1 w-4 text-gold-400" aria-hidden="true"></i>
+                <a [href]="'mailto:' + firm.email" class="break-all text-cream hover:text-gold-300">{{ firm.email }}</a>
+              </p>
+            </address>
+
+            <div class="mt-6 border-t border-gold-400/15 pt-5">
+              <h3 class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-sand">
+                <i class="fas fa-clock text-gold-400" aria-hidden="true"></i> Office hours
+              </h3>
+              <dl class="mt-3 space-y-1.5 text-sm">
+                @for (slot of hours; track slot.day) {
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-sand">{{ slot.day }}</dt>
+                    <dd [class]="slot.closed ? 'text-gold-400' : 'text-cream'">{{ slot.time }}</dd>
+                  </div>
+                }
+              </dl>
             </div>
-          }
-        </dl>
+          </aside>
+        </div>
       </div>
     </section>
   `,
 })
-export class Hero implements OnInit, OnDestroy {
+export class Hero {
   protected readonly firm = FIRM;
-  protected readonly stats = STATS;
-  protected readonly displayText = signal('');
-
-  private readonly titles = [
-    'Corporate Lawyer',
-    'Commercial Law Expert',
-    'Legal Strategist',
-    'Your Trusted Advocate',
-  ];
-  private titleIndex = 0;
-  private charIndex = 0;
-  private deleting = false;
-  private timer: ReturnType<typeof setTimeout> | null = null;
-
-  ngOnInit(): void {
-    // Typewriter only runs in the browser; guarded by the timer being a no-op
-    // during server prerender (setTimeout exists but the component is destroyed).
-    if (typeof window !== 'undefined') {
-      this.type();
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (this.timer) clearTimeout(this.timer);
-  }
-
-  private type(): void {
-    const title = this.titles[this.titleIndex];
-    this.charIndex += this.deleting ? -1 : 1;
-    this.displayText.set(title.substring(0, this.charIndex));
-
-    let speed = this.deleting ? 60 : 100;
-    if (!this.deleting && this.charIndex === title.length) {
-      speed = 2000;
-      this.deleting = true;
-    } else if (this.deleting && this.charIndex === 0) {
-      this.deleting = false;
-      this.titleIndex = (this.titleIndex + 1) % this.titles.length;
-      speed = 400;
-    }
-    this.timer = setTimeout(() => this.type(), speed);
-  }
+  protected readonly hours = OFFICE_HOURS;
+  protected readonly practiceAreas = PRACTICE_AREAS;
 }
