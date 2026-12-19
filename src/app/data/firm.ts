@@ -17,13 +17,21 @@
 // the only place to update.
 // ---------------------------------------------------------------------------
 
-/** Street address. Placeholder until Arslan sends the office address. */
+/** Street address, confirmed by Taimoor on 2026-12-19. */
 const OFFICE_ADDRESS = {
-  street: 'Office address to be confirmed',
-  area: '',
-  city: 'Islamabad',
+  street: 'Office No. 4-5, Haroon ur Rasheed Block',
+  area: 'F-8 Markaz',
+  city: 'Islamabad 44000',
   country: 'Pakistan',
 };
+
+/**
+ * What the map and "Get directions" search for. Google doesn't recognise the
+ * office number and, given the full address, lists other law firms nearby
+ * instead of a pin, so this points at F-8 Markaz until we have the office's
+ * own Google Maps place link or coordinates.
+ */
+const MAP_QUERY = 'F-8 Markaz, Islamabad';
 
 /** Public firm email. Placeholder on a reserved domain, which never delivers. */
 const FIRM_EMAIL = 'info@firm-domain.example';
@@ -103,10 +111,7 @@ export interface ContactChannel {
 const addressLine = [OFFICE_ADDRESS.street, OFFICE_ADDRESS.area, OFFICE_ADDRESS.city, OFFICE_ADDRESS.country]
   .filter(Boolean)
   .join(', ');
-// Until the street address is confirmed, point the map at the city rather than at the placeholder text.
-const mapQuery = OFFICE_ADDRESS.street.includes('to be confirmed')
-  ? `${OFFICE_ADDRESS.city}, ${OFFICE_ADDRESS.country}`
-  : addressLine;
+const mapQuery = MAP_QUERY;
 
 export const FIRM: FirmInfo = {
   name: 'Arslan Bukhari Law Associates',
