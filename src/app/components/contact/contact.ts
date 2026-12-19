@@ -15,7 +15,8 @@ import {
 
 /**
  * Contact section: a validated reactive form plus contact channels and office
- * hours. No backend — a valid submit surfaces a confirmation and resets.
+ * hours. A valid submit posts to /api/contact, which emails the firm
+ * (see src/server/contact.ts).
  */
 @Component({
   selector: 'app-contact',
@@ -81,7 +82,7 @@ import {
               [formGroup]="form"
               (ngSubmit)="submit()"
               novalidate
-              class="rounded-2xl border border-gold-400/15 bg-navy-800/50 p-6 backdrop-blur sm:p-8"
+              class="relative rounded-2xl border border-gold-400/15 bg-navy-800/50 p-6 backdrop-blur sm:p-8"
               aria-labelledby="contact-heading"
             >
               <h3 id="contact-heading" class="font-serif text-xl font-semibold text-white">
@@ -98,6 +99,26 @@ import {
                   <span>Thank you — your message has been received. {{ firm.principal }} will be in touch within 24 hours.</span>
                 </div>
               }
+
+              @if (error(); as message) {
+                <div
+                  class="mt-6 flex items-start gap-3 rounded-md border border-red-400/40 bg-red-400/10 p-4 text-sm text-red-300"
+                  role="alert"
+                >
+                  <i class="fas fa-exclamation-circle mt-0.5 text-red-400" aria-hidden="true"></i>
+                  <span>
+                    {{ message }} You can also email
+                    <a [href]="'mailto:' + firm.email" class="underline hover:text-red-200">{{ firm.email }}</a>
+                    or call <a [href]="firm.phoneHref" class="underline hover:text-red-200">{{ firm.phone }}</a>.
+                  </span>
+                </div>
+              }
+
+              <!-- Honeypot: hidden from people; bots that fill it are ignored. -->
+              <div class="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+              </div>
 
               <div class="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
@@ -161,9 +182,14 @@ import {
 
               <button
                 type="submit"
-                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-6 py-4 text-base font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 sm:w-auto"
+                [disabled]="sending()"
+                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-6 py-4 text-base font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 sm:w-auto"
               >
-                <i class="fas fa-paper-plane"></i> Send Message
+                @if (sending()) {
+                  <i class="fas fa-spinner fa-spin"></i> Sending…
+                } @else {
+                  <i class="fas fa-paper-plane"></i> Send Message
+                }
               </button>
             </form>
           </div>
@@ -181,6 +207,8 @@ export class Contact {
   protected readonly channels = CONTACT_CHANNELS;
   protected readonly hours = OFFICE_HOURS;
   protected readonly submitted = signal(false);
+  protected readonly sending = signal(false);
+  protected readonly error = signal<string | null>(null);
 
   protected readonly form = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.minLength(2)]],
@@ -189,6 +217,7 @@ export class Contact {
     phone: [''],
     practiceArea: ['', [Validators.required]],
     message: ['', [Validators.required, Validators.minLength(10)]],
+    website: [''],
   });
 
   protected isInvalid(name: string): boolean {
@@ -204,21 +233,38 @@ export class Contact {
       : `${base} border-gold-400/20 focus:border-gold-400`;
   }
 
-  protected submit(): void {
+  protected async submit(): Promise<void> {
+    if (this.sending()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    // No backend wired up — log the payload and confirm to the user.
-    console.log('Consultation request:', this.form.getRawValue());
-    this.submitted.set(true);
-    this.form.reset({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      practiceArea: '',
-      message: '',
-    });
+
+    this.sending.set(true);
+    this.submitted.set(false);
+    this.error.set(null);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.form.getRawValue()),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { ok: boolean; error?: string }
+        | null;
+
+      if (!res.ok || !data?.ok) {
+        this.error.set(data?.error ?? 'Your message could not be sent. Please try again.');
+        return;
+      }
+
+      this.submitted.set(true);
+      this.form.reset();
+    } catch {
+      this.error.set('Your message could not be sent. Please check your connection and try again.');
+    } finally {
+      this.sending.set(false);
+    }
   }
 }

@@ -12,6 +12,20 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Contact form
+
+The contact form posts to `/api/contact`, which emails each enquiry to the firm through [Resend](https://resend.com). The logic is in `src/server/contact.ts`. On Vercel it runs as the function in `api/contact.ts`; locally and on any Node host it runs from the Express server in `src/server.ts`.
+
+Set these environment variables (see `.env.example`):
+
+| Variable | Required | What it does |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes | Resend API key. Without it the form shows an error and nothing is sent. |
+| `CONTACT_TO_EMAIL` | No | Inbox for enquiries. Defaults to the firm email in `firm.ts`. |
+| `CONTACT_FROM_EMAIL` | No | Sender, on a domain verified in Resend. The default test sender only delivers to the Resend account owner's email. |
+
+Each email's Reply-To is the visitor's address, so the firm can answer straight from its inbox. A hidden honeypot field and a small per-IP limit cut down spam.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
