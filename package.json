@@ -10,6 +10,7 @@
     "serve:ssr:law-firm-app": "node dist/law-firm-app/server/server.mjs"
   },
   "private": true,
+  "type": "module",
   "packageManager": "npm@11.12.0",
   "dependencies": {
     "@angular/common": "^21.2.0",

@@ -2,7 +2,9 @@
  * Vercel serverless function: POST /api/contact.
  * Logic lives in src/server/contact.ts so the Express server can share it.
  */
-import { handleContact } from '../src/server/contact';
+// The .js extension is required: Vercel runs this file as a native ES module
+// (package.json "type": "module"), and Node's ESM loader needs full paths.
+import { handleContact } from '../src/server/contact.js';
 
 export async function POST(request: Request): Promise<Response> {
   let payload: unknown;
