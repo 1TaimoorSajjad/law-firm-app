@@ -28,13 +28,11 @@ import { FIRM, NAV_LINKS } from '../../data/firm';
           routerLink="/"
           class="flex items-center"
         >
-          <img
-            src="logo.svg"
-            alt=""
-            width="161"
-            height="44"
-            class="h-10 w-auto sm:h-11"
-          />
+<img src="logo-mark.svg" alt="" width="64" height="64" class="h-10 sm:h-11 w-auto" />
+          <span class="ml-2.5 flex flex-col leading-none" aria-hidden="true">
+            <span class="text-gradient-gold font-serif text-base font-semibold uppercase tracking-[0.08em] whitespace-nowrap sm:text-lg">Arslan Bukhari</span>
+            <span class="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-cream">Law Associates</span>
+          </span>
           <span class="sr-only">{{ firm.name }} — home</span>
         </a>
 
@@ -53,8 +51,8 @@ import { FIRM, NAV_LINKS } from '../../data/firm';
             routerLink="/contact"
             class="inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
           >
-            <i class="fas fa-phone-alt text-xs"></i>
-            Schedule Consultation
+            <i class="fas fa-calendar-check text-xs" aria-hidden="true"></i>
+            Book a Consultation
           </a>
         </nav>
 
@@ -93,8 +91,8 @@ import { FIRM, NAV_LINKS } from '../../data/firm';
             class="mt-3 flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-3 py-3 text-center text-base font-semibold text-navy-950"
             (click)="closeMenu()"
           >
-            <i class="fas fa-phone-alt text-sm"></i>
-            Schedule Consultation
+            <i class="fas fa-calendar-check text-sm" aria-hidden="true"></i>
+            Book a Consultation
           </a>
         </nav>
       }

@@ -34,7 +34,7 @@ import {
               <span class="text-gradient-gold">Get In Touch</span>
             </h2>
             <p class="mt-4 text-lg text-sand">
-              Ready to discuss your legal matter? Schedule a consultation for advice tailored to your situation.
+              Ready to discuss your legal matter? Book a consultation for advice on your situation.
             </p>
           </div>
         }
@@ -88,7 +88,7 @@ import {
               <h3 id="contact-heading" class="font-serif text-xl font-semibold text-white">
                 <i class="fas fa-paper-plane mr-2 text-gold-400"></i> Send a Message
               </h3>
-              <p class="mt-1 text-sm text-sand">Fill out the form and {{ firm.principal }} will respond within 24 hours.</p>
+              <p class="mt-1 text-sm text-sand">Fill out the form and we will reply within one working day.</p>
 
               @if (submitted()) {
                 <div
@@ -96,7 +96,7 @@ import {
                   role="status"
                 >
                   <i class="fas fa-check-circle mt-0.5 text-gold-400" aria-hidden="true"></i>
-                  <span>Thank you — your message has been received. {{ firm.principal }} will be in touch within 24 hours.</span>
+                  <span>Thank you — your message has been received. We will be in touch within one working day.</span>
                 </div>
               }
 

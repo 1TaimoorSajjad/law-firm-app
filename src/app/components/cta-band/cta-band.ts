@@ -19,15 +19,23 @@ import { FIRM } from '../../data/firm';
           <span class="text-gradient-gold">Ready to discuss your matter?</span>
         </h2>
         <p class="max-w-2xl text-lg text-sand">
-          Schedule a confidential consultation with {{ firm.principal }}. We’ll listen, assess your
-          options, and outline a clear path forward.
+          Book a confidential consultation at our {{ firm.jurisdiction }} office. We will listen,
+          explain your options and agree the next steps with you.
         </p>
         <div class="flex flex-col gap-4 sm:flex-row">
           <a
             routerLink="/contact"
             class="inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-gold-400 to-gold-500 px-8 py-4 text-base font-semibold text-navy-950 shadow-lg shadow-gold-500/20 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900"
           >
-            <i class="fas fa-calendar-check"></i> Schedule a Consultation
+            <i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Consultation
+          </a>
+          <a
+            [href]="firm.whatsappHref"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2 rounded-md border border-gold-400/40 px-8 py-4 text-base font-semibold text-gold-400 transition-colors hover:border-gold-400 hover:text-gold-300"
+          >
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
           </a>
           <a
             [href]="firm.phoneHref"
