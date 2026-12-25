@@ -78,9 +78,23 @@ import { FIRM, PRACTICE_AREAS, PRINCIPAL_PROFILE, PRINCIPLES } from '../data/fir
         <div class="lg:col-span-8">
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Founding partner</p>
           <h2 id="partner-heading" class="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
-            {{ firm.principal }}
+            {{ firm.principalFullName }}
           </h2>
           <p class="mt-1 text-gold-300">{{ firm.principalTitle }}</p>
+          <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-sand">
+            <span class="inline-flex items-center gap-2">
+              <i class="fas fa-landmark text-gold-400" aria-hidden="true"></i>
+              Islamabad High Court enrolment no. {{ firm.ihcEnrolmentNo }}
+            </span>
+            <a
+              [href]="firm.ihcLookupUrl"
+              target="_blank"
+              rel="noopener"
+              class="font-semibold text-gold-400 transition-colors hover:text-gold-300"
+            >
+              Look it up on the court's site <i class="fas fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+            </a>
+          </p>
 
           <p class="mt-6 text-lg leading-relaxed text-cream/90">
             {{ firm.principal }} began legal practice in 2015 at Syed Law Associates in Chiniot, and

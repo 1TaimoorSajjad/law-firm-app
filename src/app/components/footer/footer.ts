@@ -16,7 +16,7 @@ import { FIRM, NAV_LINKS, OFFICE_HOURS, PRACTICE_AREAS } from '../../data/firm';
             <a routerLink="/" class="inline-flex items-center">
               <img src="logo-mark.svg" alt="" width="64" height="64" class="h-12 w-auto" />
               <span class="ml-2.5 flex flex-col leading-none" aria-hidden="true">
-                <span class="text-gradient-gold font-serif text-base font-semibold uppercase tracking-[0.08em] whitespace-nowrap sm:text-lg">Arslan Bukhari</span>
+                <span class="text-gradient-gold font-serif text-base font-semibold uppercase tracking-[0.08em] whitespace-nowrap sm:text-lg">Bukhari</span>
                 <span class="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-cream">Law Associates</span>
               </span>
               <span class="sr-only">{{ firm.name }} — home</span>

@@ -18,6 +18,10 @@ import { CONSULTATION_STEPS, FIRM } from '../../data/firm';
           <p class="mt-4 text-lg text-sand">
             Consultations are held at our {{ firm.jurisdiction }} office during office hours.
           </p>
+          <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-navy-800/60 px-5 py-2 text-sm text-cream">
+            <i class="fas fa-receipt text-gold-400" aria-hidden="true"></i>
+            Consultation fee: <span class="font-semibold text-gold-300">{{ firm.consultationFeeLabel }}</span>
+          </p>
         </div>
 
         <ol class="mt-14 grid gap-6 md:grid-cols-3">
