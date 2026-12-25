@@ -355,108 +355,19 @@ export const CAREERS = {
   ],
 };
 
-export type CaseOutcomeTone = 'favourable' | 'mixed' | 'unfavourable' | 'unknown';
-
-export interface CaseSummary {
-  area: string;
-  matter: string;
-  outcome: string;
-  tone: CaseOutcomeTone;
-}
-
 /**
- * Achievements: the matters the Islamabad High Court's Lawyer's Calendar lists
- * under Arslan's enrolment no. 4413 (13 cases, all decided, read 2026-12-25 from
- * the court's own orders and judgments).
- *
- * Anonymised at Taimoor's request (2026-12-25): no client or other party names,
- * case numbers, dates, judges or amounts, so an entry can't be matched to a file
- * on the court's site. Outcomes are stated as the court recorded them, losses
- * included.
- *
- * TO CONFIRM WITH ARSLAN BEFORE MERGE: which entries to show, and that showing
- * case outcomes is acceptable under the Bar Council's advertising rules (see the
- * copy rules at the top of this file).
+ * Achievements: a descriptive write-up of the kinds of matters the firm has
+ * handled before the Islamabad High Court, at Arslan's request (2026-12-25,
+ * passed on by Taimoor). Replaces the earlier per-case list. No case counts,
+ * outcomes or rulings, and nothing that identifies a client or a case file.
+ * Based on the matters the court lists under his enrolment no. 4413.
  */
-export const ACHIEVEMENTS: CaseSummary[] = [
-  {
-    area: 'Criminal',
-    matter: 'Post-arrest bail in a case of causing hurt, after the lower courts had refused it.',
-    outcome: 'Bail granted.',
-    tone: 'favourable',
-  },
-  {
-    area: 'Constitutional',
-    matter: "A company's writ petition against federal authorities.",
-    outcome: 'Withdrawn, with permission to file a fresh petition.',
-    tone: 'mixed',
-  },
-  {
-    area: 'Public interest',
-    matter:
-      'Challenge to Assistant Commissioners exercising judicial powers, such as criminal trials, in the Islamabad Capital Territory.',
-    outcome: 'Disposed of, as an earlier High Court judgment had already settled the question.',
-    tone: 'mixed',
-  },
-  {
-    area: 'Cybercrime',
-    matter: 'Challenge to a bank account freeze ordered during a cybercrime enquiry.',
-    outcome: 'Dismissed.',
-    tone: 'unfavourable',
-  },
-  {
-    area: 'Civil & property',
-    matter: 'Challenge to an order that added a buyer of the property as a party to a civil suit.',
-    outcome: 'Dismissed.',
-    tone: 'unfavourable',
-  },
-  {
-    area: 'Inheritance & property',
-    matter: 'Challenge to an order that added a former tenant as a party to a dispute over heirship of a property.',
-    outcome: 'Dismissed.',
-    tone: 'unfavourable',
-  },
-  {
-    area: 'Criminal records',
-    matter: 'Petition for a police character certificate that had been withheld.',
-    outcome: 'Resolved: the authorities agreed in court to issue the certificate.',
-    tone: 'favourable',
-  },
-  {
-    area: 'Civil appeal',
-    matter: 'Second appeal against a civil court judgment and decree.',
-    outcome: 'Dismissed for non-prosecution.',
-    tone: 'unfavourable',
-  },
-  {
-    area: 'Service',
-    matter: 'Challenge to a departmental inquiry, with a claim for unpaid salary and allowances.',
-    outcome: 'Dismissed.',
-    tone: 'unfavourable',
-  },
-  {
-    area: 'Property',
-    matter:
-      'Civil revision in a dispute over a house, on whether further witnesses and a forensic report could be brought in. Acted for the respondents.',
-    outcome: "Partly allowed: the trial court's order was modified. The judgment was approved for law reporting.",
-    tone: 'mixed',
-  },
-  {
-    area: 'Contempt',
-    matter: 'Contempt petition connected to the service matter below.',
-    outcome: "Decided. The court's listing does not show the outcome.",
-    tone: 'unknown',
-  },
-  {
-    area: 'Service',
-    matter: "Challenge to an employer's action while the employee's departmental appeal could not be heard.",
-    outcome: 'Decided in the client\'s favour: the appeal is treated as pending and the order is kept on hold.',
-    tone: 'favourable',
-  },
-  {
-    area: 'Criminal & property',
-    matter: 'Petition to have a police case registered over trespass and damage at rented premises.',
-    outcome: 'Dismissed, though the court directed the police to act on the property damage complaint.',
-    tone: 'mixed',
-  },
-];
+export const ACHIEVEMENTS = {
+  heading: 'Experience before the Islamabad High Court',
+  paragraphs: [
+    'The firm has represented clients in a wide range of matters before the Islamabad High Court, from urgent criminal applications to long-running civil and service disputes.',
+    'On the criminal side, this includes bail applications, petitions for the registration of police cases, and challenges to action taken during cybercrime enquiries, such as the freezing of bank accounts. The firm has also helped clients clear their police records so that character certificates can be issued.',
+    'Its civil and property work covers disputes over houses and land, inheritance and heirship, who may be joined as a party to a suit, and what evidence may be brought before the trial court, as well as revisions and second appeals against civil court decisions.',
+    'The firm regularly brings constitutional petitions against government departments and authorities, including service matters such as departmental inquiries, unpaid salaries and allowances, and appeals within government bodies, along with related contempt proceedings. It has also taken up public interest petitions on how judicial powers are exercised in the Islamabad Capital Territory.',
+  ],
+};

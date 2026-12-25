@@ -144,32 +144,19 @@ import { ACHIEVEMENTS, FIRM, PRACTICE_AREAS, PRINCIPAL_PROFILE, PRINCIPLES } fro
       </div>
     </section>
 
-    <!-- Achievements: anonymised Islamabad High Court matters -->
+    <!-- Achievements: descriptive write-up, no case list or outcomes -->
     <section id="achievements" class="bg-navy-950 py-24 sm:py-28" aria-labelledby="achievements-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Achievements</p>
-          <h2 id="achievements-heading" class="mt-3 font-serif text-3xl font-semibold sm:text-4xl">
-            <span class="text-gradient-gold">Recent matters before the Islamabad High Court</span>
-          </h2>
-          <p class="mt-4 text-lg text-sand">
-            Matters in which {{ firm.principal }} appeared, with the outcome the court recorded.
-            Client details are kept confidential.
-          </p>
-        </div>
-
-        <ul class="mt-12 grid gap-5 md:grid-cols-2">
-          @for (item of achievements; track $index) {
-            <li class="flex flex-col rounded-2xl border border-gold-400/15 bg-navy-800/50 p-6 backdrop-blur">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">{{ item.area }}</p>
-              <p class="mt-3 leading-relaxed text-cream/90">{{ item.matter }}</p>
-              <p class="mt-4 flex gap-2 border-t border-gold-400/10 pt-4 text-sm text-sand">
-                <i [class]="outcomeIcon[item.tone]" class="mt-0.5 flex-none text-gold-400" aria-hidden="true"></i>
-                <span><span class="font-semibold text-white">Outcome:</span> {{ item.outcome }}</span>
-              </p>
-            </li>
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Achievements</p>
+        <h2 id="achievements-heading" class="mt-3 font-serif text-3xl font-semibold sm:text-4xl">
+          <span class="text-gradient-gold">{{ achievements.heading }}</span>
+        </h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-cream/90">
+          @for (paragraph of achievements.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
           }
-        </ul>
+        </div>
+        <p class="mt-6 text-sm text-sand">Client details are kept confidential.</p>
       </div>
     </section>
 
@@ -182,12 +169,6 @@ export class AboutPage {
   protected readonly principles = PRINCIPLES;
   protected readonly profile = PRINCIPAL_PROFILE;
   protected readonly achievements = ACHIEVEMENTS;
-  protected readonly outcomeIcon: Record<string, string> = {
-    favourable: 'fas fa-circle-check',
-    mixed: 'fas fa-circle-half-stroke',
-    unfavourable: 'fas fa-circle-xmark',
-    unknown: 'fas fa-circle-question',
-  };
   protected readonly practiceList = PRACTICE_AREAS.map((area) => area.title.toLowerCase())
     .join(', ')
     .replace(/, ([^,]*)$/, ' and $1');
