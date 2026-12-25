@@ -43,6 +43,26 @@ const FIRM_EMAIL = 'arslanbukhari.as@gmail.com';
 /** WhatsApp number in international format, digits only. Assumed to be the office mobile. */
 const WHATSAPP_NUMBER = '923354803060';
 
+/**
+ * Consultation fee, as Arslan asked (2026-12-19). The dollar figure is a fixed
+ * approximation, not a live rate: Rs 10,000 at about Rs 277-279 per US$
+ * (open-market rate quoted for 2026-12-25) is about US$36. Update it here if
+ * the rupee moves a lot.
+ */
+const CONSULTATION_FEE = { pkr: 10_000, usdApprox: 36 };
+const CONSULTATION_FEE_LABEL = `Rs ${CONSULTATION_FEE.pkr.toLocaleString('en-US')} (about US$${CONSULTATION_FEE.usdApprox})`;
+
+/**
+ * Islamabad High Court listing. The court's Lawyer's Calendar lists
+ * "Syed Arslan Sabir Bukhari (4413)" (checked 2026-12-25). Arslan gave 4413 as
+ * his enrolment number.
+ */
+const IHC = {
+  fullName: 'Syed Arslan Sabir Bukhari',
+  enrolmentNo: '4413',
+  lookupUrl: 'https://mis.ihc.gov.pk/frmLwyrCseSrch',
+};
+
 /** The one set of office hours used everywhere on the site. */
 export const OFFICE_HOURS: OfficeHours[] = [
   { day: 'Monday – Friday', time: '9:00 AM – 6:00 PM', closed: false },
@@ -58,7 +78,17 @@ export interface FirmInfo {
   tagline: string;
   jurisdiction: string;
   principal: string;
+  /** Name as registered with the Islamabad High Court. */
+  principalFullName: string;
   principalTitle: string;
+  /** Islamabad High Court enrolment number. */
+  ihcEnrolmentNo: string;
+  /** Public Islamabad High Court page where the listing can be looked up. */
+  ihcLookupUrl: string;
+  /** Consultation fee in rupees and its approximate dollar amount. */
+  consultationFee: { pkr: number; usdApprox: number };
+  /** Display text, e.g. "Rs 10,000 (about US$36)". */
+  consultationFeeLabel: string;
   founded: string;
   phone: string;
   phoneHref: string;
@@ -118,18 +148,23 @@ const addressLine = [OFFICE_ADDRESS.street, OFFICE_ADDRESS.area, OFFICE_ADDRESS.
 const mapQuery = MAP_QUERY;
 
 export const FIRM: FirmInfo = {
-  name: 'Arslan Bukhari Law Associates',
-  shortName: 'Arslan Bukhari Law',
+  name: 'Bukhari Law Associates',
+  shortName: 'Bukhari Law',
   tagline: 'Advocates & Legal Consultants in Islamabad',
   jurisdiction: 'Islamabad',
   principal: 'Arslan Bukhari',
+  principalFullName: IHC.fullName,
   principalTitle: 'Founding Partner · Advocate High Court',
+  ihcEnrolmentNo: IHC.enrolmentNo,
+  ihcLookupUrl: IHC.lookupUrl,
+  consultationFee: CONSULTATION_FEE,
+  consultationFeeLabel: CONSULTATION_FEE_LABEL,
   founded: '2022',
   phone: '+92 335 480 3060',
   phoneHref: 'tel:+923354803060',
   email: FIRM_EMAIL,
   whatsappHref: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hello, I would like to book a consultation with Arslan Bukhari Law Associates.',
+    'Hello, I would like to book a consultation with Bukhari Law Associates.',
   )}`,
   address: OFFICE_ADDRESS,
   addressLine,
@@ -265,10 +300,10 @@ export const PRINCIPAL_PROFILE = {
   qualifications: [
     'LLM, International & Maritime Law — Bahria University, Islamabad',
     'LLB (Hons) — Government College University Faisalabad',
-    'Advocate High Court',
+    `Advocate High Court, Islamabad High Court enrolment no. ${IHC.enrolmentNo}`,
   ],
   background: [
-    'Founding Partner, Arslan Bukhari Law Associates, Islamabad (2022 – present)',
+    'Founding Partner, Bukhari Law Associates, Islamabad (2022 – present)',
     'Associate Lawyer & Legal Consultant, Bukhari And Dabb Law Associates, Islamabad (2020 – 2022)',
     'Legal training and associate work, Syed Law Associates, Chiniot (2015 – 2020)',
   ],
